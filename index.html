@@ -173,17 +173,17 @@
 
   /* Route */
   .route{
-    display:flex;align-items:stretch;gap:0;flex-wrap:wrap;
+    display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:18px 14px;box-shadow:var(--shadow);
   }
-  .route-stop{flex:1 1 120px;text-align:center;padding:4px 6px;position:relative}
+  .route-stop{flex:1 1 0;min-width:0;text-align:center;padding:4px 6px;position:relative}
   .route-stop .dot{
     width:14px;height:14px;border-radius:50%;background:var(--pine);
     margin:0 auto 8px;border:3px solid var(--pine-light);
   }
-  .route-stop b{display:block;font-size:.95rem}
-  .route-stop span{font-size:.78rem;color:var(--ink-3);line-height:1.5;display:block}
+  .route-stop b{display:block;font-size:.95rem;white-space:nowrap}
+  .route-stop span{font-size:.78rem;white-space:nowrap;color:var(--ink-3);line-height:1.5;display:block}
   .route-arrow{align-self:center;color:var(--ink-3);font-weight:900;padding:0 2px}
 
   /* Confirmed cards */
@@ -267,6 +267,7 @@
   @media(max-width:480px){
     .timeline::before{left:61px}
     .tl-time{flex-basis:48px;font-size:.84rem;white-space:nowrap}
+    .route{padding:14px 6px}.route-stop b{font-size:.82rem}.route-stop span{font-size:.66rem}.route-arrow{padding:0}
     .tl-item{gap:12px}
   }
 
@@ -353,7 +354,8 @@
       <div class="route-stop"><div class="dot"></div><b>日光</b><span>世界遺産エリア<br>東照宮など</span></div>
       <div class="route-arrow" aria-hidden="true">→</div>
       <div class="route-stop"><div class="dot"></div><b>ヴィラEL5日光</b><span>16:00 チェックイン<br>夕方 鬼怒川温泉</span></div>
-      <div class="route-arrow" aria-hidden="true">→</div>
+    </div>
+    <div class="route" aria-label="2日目の移動ルート" style="margin-top:12px">
       <div class="route-stop"><div class="dot"></div><b>奥日光</b><span>2日目案<br>華厳の滝・中禅寺湖</span></div>
       <div class="route-arrow" aria-hidden="true">→</div>
       <div class="route-stop"><div class="dot"></div><b>尾山台</b><span>12/27 20:00<br>レンタカー返却</span></div>
