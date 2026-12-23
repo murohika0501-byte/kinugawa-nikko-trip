@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <style>
   :root{
     --paper:#FFFBF1;
@@ -32,8 +33,7 @@
     --shadow:0 6px 24px rgba(28,43,37,.08);
     --radius:18px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
+  :root[data-theme="dark"]{
       --paper:#121A17;
       --paper-2:#1A2521;
       --card:#1C2924;
@@ -53,7 +53,6 @@
       --blue:#8FC1E3;
       --blue-bg:#1C2E3E;
       --shadow:0 6px 24px rgba(0,0,0,.35);
-    }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -92,7 +91,7 @@
     margin-right:8px;
     vertical-align:2px;
   }
-  @media (prefers-color-scheme: dark){ .draft-banner strong{color:#1A1400} }
+  :root[data-theme="dark"] .draft-banner strong{color:#1A1400}
 
   /* Nav */
   .topnav{
@@ -318,6 +317,7 @@
     color:var(--ink-3);font-size:.82rem;text-align:center;line-height:1.8;
   }
   .print-hint{font-size:.8rem;color:var(--ink-3)}
+  .theme-btn{margin-left:auto;flex:0 0 auto;align-self:center;background:var(--card);color:var(--ink-2);border:1px solid var(--line);border-radius:999px;width:34px;height:34px;min-height:34px;padding:0;font-size:15px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -329,6 +329,7 @@
     <a href="#day2">2日目 12/27</a>
     <a href="#spots">観光地</a>
     <a href="#food">食事処</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="テーマ切り替え">🌙</button>
   </div>
 </nav>
 
@@ -521,6 +522,10 @@
     if(isSameDay){ el.textContent = '今日出発！'; return; }
     el.textContent = 'あと' + days + '日';
   })();
+</script>
+<script>
+(function(){var b=document.getElementById("themeBtn");function icon(){b.textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙";}icon();
+b.addEventListener("click",function(){var t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t);}catch(e){}icon();});})();
 </script>
 </body>
 </html>
